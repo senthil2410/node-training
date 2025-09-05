@@ -89,6 +89,10 @@ server.keepAliveTimeout = 10000;
 
 server.maxHeadersCount = 3;
 
+server.on('error', (err) => {
+  console.log('Server error', err.message);
+});
+
 server.listen(PORT, () => {
   console.log(`Server is running on ${PORT}`);
 });
