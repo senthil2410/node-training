@@ -13,28 +13,23 @@ server.on("request", (request, response) => {
 
     const stat = fs.statSync(filePath);
 
-    response.writeHead(200, 
-    {
+    response.writeHead(200, {
       "Content-Type": "video/mp4",
       "Content-Length": stat.size,
     });
 
     const readStream = fs.createReadStream(filePath);
-    
+
     readStream.pipe(response);
 
-    readStream.on("error",(err)=>
-    {
+    readStream.on("error", (err) => {
       response.statusCode = 500;
       response.end("Server error");
-    })
-  }
-
-  else {
+    });
+  } else {
     response.statusCode = 404;
     response.end("Not Found");
   }
-
 });
 
 server.listen(PORT, () => {
