@@ -1,0 +1,10 @@
+<html>
+<head>
+    #name#
+</head>
+ 
+  <body>
+    #place#
+<p> Example for custom template engine </p>
+</body>
+</html>
