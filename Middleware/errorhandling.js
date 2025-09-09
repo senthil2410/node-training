@@ -7,7 +7,6 @@ import path from "node:path";
 dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 
 
-
 console.log("PORT:", process.env.PORT);
 console.log("NODE_ENV:", process.env.NODE_ENV);
 
@@ -40,6 +39,6 @@ else
 app.listen(5000,()=>
 {
     console.log(`Sever is running on port 5000 and mode is ${process.env.NODE_ENV} `);
-})
+});
 
 

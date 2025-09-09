@@ -1,7 +1,6 @@
 import express from "express";
-
+import timeout from"timeout";
 const app = express();
-
 
 const time = (req, res, next) => {
   req.time = Date.now();
@@ -9,6 +8,7 @@ const time = (req, res, next) => {
   next();
 };
 app.use(time);
+
 
 app.get("/users", (req, res) => {
  const responseText=`Time is now ${req.time}`;
